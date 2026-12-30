@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "status": "pending",
+    "target_file": "src/world.js",
+    "prompt": "Add WASD keyboard movement for the player and make the camera smoothly follow behind the player."
+  },
+  {
+    "id": 2,
+    "status": "pending",
+    "target_file": "src/player.js",
+    "prompt": "Upgrade the player mesh to a simple 3D character with head, torso, arms, and legs."
+  },
+  {
+    "id": 3,
+    "status": "pending",
+    "target_file": "src/world.js",
+    "prompt": "Add 25 randomly placed 3D trees across the ground without overlapping the player spawn."
+  }
+]
