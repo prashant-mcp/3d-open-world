@@ -1,0 +1,51 @@
+name: Auto Build 3D Game
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: temprory
+
+jobs:
+  build-and-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install google-genai
+        run: pip install google-genai
+
+      - name: Run AI Builder
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-2.5-flash"
+        run: python build_game.py
+
+      - name: Commit updated game files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html src/ prompts.json
+          git diff --cached --quiet || git commit -m "AI auto-update game build"
+          git push
+
+      - name: Create ZIP build
+        run: zip -r open-world-game.zip index.html src/
+
+      - name: Upload ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-world-game-zip
+          path: temprory/open-world-game.zip
